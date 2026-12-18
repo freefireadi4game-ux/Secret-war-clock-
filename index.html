@@ -2,1092 +2,188 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AVENGERS: SECRET WARS — Countdown</title>
-
-  <!-- Google Fonts: Cinzel (Cinematic Serif), Rajdhani (Sharp Sci-Fi Digits), Inter (Clean UI) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS for responsive layout & settings drawer -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avengers: Secret Wars Countdown</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
   <style>
-    /* =========================================================
-       CSS CUSTOM PROPERTIES (THEMES)
-       ========================================================= */
-    :root {
-      --bg-color: #020304;
-      --accent-rgb: 16, 185, 129;       /* Doomsday Emerald */
-      --accent-hex: #10b981;
-      --accent-bright: #6ee7b7;
-      --digit-top: #ffffff;
-      --digit-mid: #d1fae5;
-      --digit-bot: #64748b;
-      --title-top: #f8fafc;
-      --title-bot: #94a3b8;
-      --glow-opacity: 0.22;
-      --divider-opacity: 0.85;
-    }
-
-    /* Battleworld Gold Theme */
-    [data-theme="battleworld"] {
-      --bg-color: #040302;
-      --accent-rgb: 245, 158, 11;
-      --accent-hex: #f59e0b;
-      --accent-bright: #fde68a;
-      --digit-top: #fffbeb;
-      --digit-mid: #fde68a;
-      --digit-bot: #92400e;
-      --title-top: #fef3c7;
-      --title-bot: #b45309;
-      --glow-opacity: 0.22;
-    }
-
-    /* Incursion Crimson Theme */
-    [data-theme="incursion"] {
-      --bg-color: #040202;
-      --accent-rgb: 239, 68, 68;
-      --accent-hex: #ef4444;
-      --accent-bright: #fca5a5;
-      --digit-top: #fef2f2;
-      --digit-mid: #fecaca;
-      --digit-bot: #7f1d1d;
-      --title-top: #fee2e2;
-      --title-bot: #991b1b;
-      --glow-opacity: 0.24;
-    }
-
-    /* OLED Pure Minimal Theme */
-    [data-theme="oled"] {
-      --bg-color: #000000;
-      --accent-rgb: 226, 232, 240;
-      --accent-hex: #e2e8f0;
-      --accent-bright: #ffffff;
-      --digit-top: #ffffff;
-      --digit-mid: #e2e8f0;
-      --digit-bot: #64748b;
-      --title-top: #ffffff;
-      --title-bot: #64748b;
-      --glow-opacity: 0.06;
-    }
-
-    /* =========================================================
-       BASE & OLED STAGE
-       ========================================================= */
     * {
+      margin: 0;
+      padding: 0;
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
     }
 
     html, body {
-      margin: 0;
-      padding: 0;
       width: 100%;
       height: 100%;
-      overflow: hidden;
-      background-color: var(--bg-color);
-      color: #f8fafc;
-      font-family: 'Inter', sans-serif;
-      transition: background-color 0.5s ease;
-    }
-
-    /* Fullscreen Particle Canvas */
-    #particle-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      pointer-events: none;
-      transition: opacity 0.6s ease;
-    }
-
-    /* Soft Radial Ambient Glow behind the clock */
-    .ambient-glow {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      width: min(92vw, 680px);
-      height: min(92vw, 680px);
-      transform: translate(-50%, -50%);
-      background: radial-gradient(
-        circle,
-        rgba(var(--accent-rgb), var(--glow-opacity)) 0%,
-        rgba(var(--accent-rgb), 0.06) 38%,
-        rgba(0, 0, 0, 0) 72%
-      );
-      z-index: 2;
-      pointer-events: none;
-      transition: background 0.5s ease, transform 0.25s ease-out;
-      filter: blur(18px);
-    }
-
-    /* Subtle Vignette for Cinematic Depth */
-    .vignette {
-      position: fixed;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-      background: radial-gradient(circle at center, transparent 45%, rgba(0, 0, 0, 0.78) 100%);
-    }
-
-    /* =========================================================
-       MAIN CLOCK STAGE
-       ========================================================= */
-    .clock-stage {
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      height: 100%;
+      background: transparent !important;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: center;
-      padding: clamp(0.75rem, 3vw, 2rem);
+      align-items: center;
+      color: #ffffff;
+      overflow: hidden;
+      user-select: none;
     }
 
-    #clock-wrapper {
-      width: 100%;
-      max-width: 780px;
+    .container {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      will-change: transform;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* =========================================================
-       CINEMATIC TYPOGRAPHY
-       ========================================================= */
-    .title-kicker {
-      font-family: 'Cinzel', serif;
-      font-weight: 700;
-      font-size: clamp(0.65rem, 2.4vw, 1.05rem);
-      letter-spacing: clamp(0.35em, 1.4vw, 0.55em);
+    .title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(10px, 3vw, 15px);
+      font-weight: 600;
+      letter-spacing: 0.4em;
       text-transform: uppercase;
-      color: var(--accent-bright);
-      opacity: 0.85;
-      margin-bottom: clamp(0.15rem, 0.6vw, 0.35rem);
-      text-shadow: 0 0 14px rgba(var(--accent-rgb), 0.55);
-      padding-left: clamp(0.35em, 1.4vw, 0.55em); /* Optical centering for letter-spacing */
+      color: #f0f4f8;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 18px rgba(255, 255, 255, 0.35);
+      animation: titleGlow 4s ease-in-out infinite;
     }
 
-    .title-main {
-      font-family: 'Cinzel', serif;
-      font-weight: 900;
-      font-size: clamp(1.45rem, 6.2vw, 3.6rem);
-      letter-spacing: clamp(0.12em, 0.6vw, 0.24em);
-      line-height: 1.1;
-      text-transform: uppercase;
-      background: linear-gradient(180deg, var(--title-top) 15%, var(--title-bot) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 14px rgba(var(--accent-rgb), 0.32));
-      padding-left: clamp(0.12em, 0.6vw, 0.24em);
-      margin: 0;
-    }
-
-    /* Glowing Horizontal Divider */
-    .cinematic-divider {
-      position: relative;
-      width: min(82%, 440px);
-      height: 1px;
-      margin: clamp(0.85rem, 2.8vw, 1.65rem) 0;
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(var(--accent-rgb), 0.25) 20%,
-        rgba(var(--accent-rgb), var(--divider-opacity)) 50%,
-        rgba(var(--accent-rgb), 0.25) 80%,
-        transparent 100%
-      );
-    }
-
-    .cinematic-divider::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) rotate(45deg);
-      width: 5px;
-      height: 5px;
-      background-color: var(--accent-bright);
-      box-shadow: 0 0 12px 2px rgba(var(--accent-rgb), 0.9);
-    }
-
-    /* =========================================================
-       COUNTDOWN DIGITS
-       ========================================================= */
-    .countdown-grid {
+    .timer {
       display: flex;
-      align-items: baseline;
-      justify-content: center;
-      gap: clamp(0.2rem, 1.4vw, 0.85rem);
-      width: 100%;
+      align-items: flex-start;
+      gap: clamp(6px, 2vw, 12px);
     }
 
-    .time-block {
+    .unit {
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-width: clamp(2.6rem, 14vw, 6.2rem);
+      min-width: clamp(36px, 11vw, 58px);
     }
 
-    .digit-value {
-      font-family: 'Rajdhani', sans-serif;
+    .value-wrap {
+      overflow: hidden;
+      height: clamp(32px, 10vw, 52px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .value {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(26px, 8.5vw, 46px);
       font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      font-size: clamp(2.15rem, 11.5vw, 5.6rem);
-      line-height: 0.95;
-      letter-spacing: 0.03em;
-      background: linear-gradient(
-        180deg,
-        var(--digit-top) 12%,
-        var(--digit-mid) 56%,
-        var(--digit-bot) 100%
-      );
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 18px rgba(var(--accent-rgb), 0.38))
-              drop-shadow(0 4px 6px rgba(0, 0, 0, 0.85));
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.9), 0 0 22px rgba(200, 225, 255, 0.4);
+      display: inline-block;
     }
 
-    /* Compact mode when 5 segments (MOS:DAYS:HRS:MIN:SEC) are active */
-    .countdown-grid.five-cols .time-block {
-      min-width: clamp(2.1rem, 11.5vw, 5.2rem);
-    }
-    .countdown-grid.five-cols .digit-value {
-      font-size: clamp(1.75rem, 9.2vw, 4.7rem);
+    .value.tick {
+      animation: digitPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .digit-label {
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      font-size: clamp(0.5rem, 1.8vw, 0.72rem);
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: rgba(226, 232, 240, 0.48);
-      margin-top: clamp(0.25rem, 1vw, 0.5rem);
-      padding-left: 0.24em;
-    }
-
-    .colon-sep {
-      font-family: 'Rajdhani', sans-serif;
-      font-weight: 600;
-      font-size: clamp(1.6rem, 8.5vw, 4.2rem);
-      line-height: 0.9;
-      color: var(--accent-hex);
-      opacity: 0.75;
-      transform: translateY(-0.14em);
-      text-shadow: 0 0 14px rgba(var(--accent-rgb), 0.75);
-      transition: opacity 0.25s ease;
-    }
-
-    .colon-sep.pulse-dim {
-      opacity: 0.28;
-    }
-
-    .subtitle-text {
-      font-family: 'Cinzel', serif;
+    .label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(7px, 2vw, 10px);
       font-weight: 500;
-      font-size: clamp(0.62rem, 2.2vw, 0.92rem);
-      letter-spacing: clamp(0.28em, 1vw, 0.42em);
+      letter-spacing: 0.25em;
       text-transform: uppercase;
-      color: rgba(226, 232, 240, 0.55);
-      margin-top: clamp(1rem, 3.2vw, 1.9rem);
-      padding-left: clamp(0.28em, 1vw, 0.42em);
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 4px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
     }
 
-    /* =========================================================
-       ZERO STATE ("SECRET WARS HAS BEGUN")
-       ========================================================= */
-    .begun-state {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.5rem 0;
+    .sep {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(22px, 7vw, 38px);
+      font-weight: 600;
+      line-height: clamp(30px, 9.5vw, 48px);
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+      animation: colonPulse 1s ease-in-out infinite;
     }
 
-    .begun-text {
-      font-family: 'Cinzel', serif;
-      font-weight: 900;
-      font-size: clamp(1.3rem, 5.5vw, 2.8rem);
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent-bright);
-      text-shadow: 0 0 28px rgba(var(--accent-rgb), 0.85);
-      animation: begunPulse 2.8s ease-in-out infinite;
+    @keyframes digitPop {
+      0% {
+        transform: translateY(8px) scale(0.94);
+        opacity: 0.35;
+        filter: blur(2px);
+      }
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+        filter: blur(0);
+      }
     }
 
-    @keyframes begunPulse {
-      0%, 100% { opacity: 0.8; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.025); }
+    @keyframes colonPulse {
+      0%, 100% { opacity: 0.9; }
+      50% { opacity: 0.25; }
     }
 
-    /* =========================================================
-       AUTO-HIDING SETTINGS TRIGGER
-       ========================================================= */
-    #settings-btn {
-      position: fixed;
-      bottom: max(1.1rem, env(safe-area-inset-bottom));
-      right: max(1.1rem, env(safe-area-inset-right));
-      z-index: 30;
-      width: 44px;
-      height: 44px;
-      border-radius: 9999px;
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: rgba(248, 250, 252, 0.85);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: opacity 0.6s ease, transform 0.25s ease, background-color 0.25s ease;
-    }
-
-    #settings-btn:hover {
-      background: rgba(var(--accent-rgb), 0.25);
-      border-color: rgba(var(--accent-rgb), 0.55);
-    }
-
-    #settings-btn.ui-hidden {
-      opacity: 0;
-      pointer-events: none;
-      transform: scale(0.9);
-    }
-
-    /* =========================================================
-       SETTINGS DRAWER
-       ========================================================= */
-    #drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(4px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-
-    #drawer-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    #settings-drawer {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translate(-50%, 100%);
-      width: 100%;
-      max-width: 460px;
-      max-height: 86vh;
-      overflow-y: auto;
-      z-index: 50;
-      background: rgba(10, 12, 16, 0.94);
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      border-left: 1px solid rgba(255, 255, 255, 0.08);
-      border-right: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 1.35rem 1.35rem 0 0;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      padding: 1.25rem 1.35rem max(1.5rem, env(safe-area-inset-bottom));
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    #settings-drawer.open {
-      transform: translate(-50%, 0);
-    }
-
-    /* Custom Range Sliders */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      outline: none;
-    }
-
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--accent-bright);
-      box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.8);
-      cursor: pointer;
-    }
-
-    /* Theme Card Active State */
-    .theme-btn.active {
-      border-color: var(--accent-hex);
-      background: rgba(var(--accent-rgb), 0.14);
-      box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.25);
-    }
-
-    /* Subtle scrollbar for drawer */
-    #settings-drawer::-webkit-scrollbar {
-      width: 5px;
-    }
-    #settings-drawer::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.18);
-      border-radius: 999px;
+    @keyframes titleGlow {
+      0%, 100% { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 14px rgba(255, 255, 255, 0.25); }
+      50% { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 24px rgba(220, 240, 255, 0.65); }
     }
   </style>
 </head>
-<body data-theme="doomsday">
-
-  <!-- Atmospheric Multiverse Rift / Ember Particle Canvas -->
-  <canvas id="particle-canvas"></canvas>
-
-  <!-- Soft Radial Glow & Vignette -->
-  <div class="ambient-glow" id="ambient-glow"></div>
-  <div class="vignette"></div>
-
-  <!-- Main Centered Clock Stage -->
-  <main class="clock-stage" id="clock-stage">
-    <div id="clock-wrapper">
-      <!-- Header -->
-      <div id="title-kicker" class="title-kicker">AVENGERS</div>
-      <h1 id="title-main" class="title-main">SECRET WARS</h1>
-
-      <!-- Glowing Divider -->
-      <div class="cinematic-divider"></div>
-
-      <!-- Countdown Digits -->
-      <div id="countdown-grid" class="countdown-grid" aria-live="polite">
-        <!-- Months (Hidden by default, shown in MOS:DAYS:HRS:MIN:SEC mode) -->
-        <div class="time-block" id="block-months" style="display: none;">
-          <span class="digit-value" id="val-months">00</span>
-          <span class="digit-label">MOS</span>
-        </div>
-        <span class="colon-sep" id="sep-months" style="display: none;">:</span>
-
-        <!-- Days -->
-        <div class="time-block">
-          <span class="digit-value" id="val-days">000</span>
-          <span class="digit-label">DAYS</span>
-        </div>
-        <span class="colon-sep">:</span>
-
-        <!-- Hours -->
-        <div class="time-block">
-          <span class="digit-value" id="val-hours">00</span>
-          <span class="digit-label">HRS</span>
-        </div>
-        <span class="colon-sep">:</span>
-
-        <!-- Minutes -->
-        <div class="time-block">
-          <span class="digit-value" id="val-minutes">00</span>
-          <span class="digit-label">MIN</span>
-        </div>
-        <span class="colon-sep">:</span>
-
-        <!-- Seconds -->
-        <div class="time-block">
-          <span class="digit-value" id="val-seconds">00</span>
-          <span class="digit-label">SEC</span>
-        </div>
+<body>
+  <div class="container">
+    <div class="title">AVENGERS: SECRET WARS</div>
+    <div class="timer">
+      <div class="unit">
+        <div class="value-wrap"><span id="d" class="value">000</span></div>
+        <span class="label">DAYS</span>
       </div>
-
-      <!-- Zero State -->
-      <div id="begun-state" class="begun-state">
-        <div class="begun-text">SECRET WARS HAS BEGUN</div>
+      <span class="sep">:</span>
+      <div class="unit">
+        <div class="value-wrap"><span id="h" class="value">00</span></div>
+        <span class="label">HRS</span>
       </div>
-
-      <!-- Subtitle -->
-      <div id="subtitle-text" class="subtitle-text">DECEMBER 17, 2027</div>
+      <span class="sep">:</span>
+      <div class="unit">
+        <div class="value-wrap"><span id="m" class="value">00</span></div>
+        <span class="label">MIN</span>
+      </div>
+      <span class="sep">:</span>
+      <div class="unit">
+        <div class="value-wrap"><span id="s" class="value">00</span></div>
+        <span class="label">SEC</span>
+      </div>
     </div>
-  </main>
-
-  <!-- Auto-Hiding Settings Gear Button -->
-  <button id="settings-btn" aria-label="Open Clock Settings" title="Customize Clock">
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="3"></circle>
-      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-    </svg>
-  </button>
-
-  <!-- Settings Drawer Backdrop -->
-  <div id="drawer-backdrop"></div>
-
-  <!-- Interactive Settings Drawer -->
-  <aside id="settings-drawer" aria-label="Clock Customization Settings">
-    <!-- Drawer Handle & Header -->
-    <div class="flex items-center justify-between mb-5">
-      <div>
-        <h2 class="text-base font-semibold tracking-wide text-white">Clock Settings</h2>
-        <p class="text-xs text-slate-400">Auto-saved for your home screen</p>
-      </div>
-      <button id="close-drawer-btn" class="p-2 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 transition" aria-label="Close Settings">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-
-    <div class="space-y-5 text-sm">
-      <!-- 1. Theme Presets -->
-      <div>
-        <label class="block text-xs font-medium uppercase tracking-wider text-slate-400 mb-2">Theme Preset</label>
-        <div class="grid grid-cols-2 gap-2">
-          <button data-theme-choice="doomsday" class="theme-btn flex items-center gap-2.5 p-2.5 rounded-xl border border-white/10 bg-white/5 text-left transition">
-            <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981] shrink-0"></span>
-            <span class="text-xs font-medium text-slate-200">Doomsday Emerald</span>
-          </button>
-          <button data-theme-choice="battleworld" class="theme-btn flex items-center gap-2.5 p-2.5 rounded-xl border border-white/10 bg-white/5 text-left transition">
-            <span class="w-3.5 h-3.5 rounded-full bg-amber-500 shadow-[0_0_8px_#f59e0b] shrink-0"></span>
-            <span class="text-xs font-medium text-slate-200">Battleworld Gold</span>
-          </button>
-          <button data-theme-choice="incursion" class="theme-btn flex items-center gap-2.5 p-2.5 rounded-xl border border-white/10 bg-white/5 text-left transition">
-            <span class="w-3.5 h-3.5 rounded-full bg-red-500 shadow-[0_0_8px_#ef4444] shrink-0"></span>
-            <span class="text-xs font-medium text-slate-200">Incursion Crimson</span>
-          </button>
-          <button data-theme-choice="oled" class="theme-btn flex items-center gap-2.5 p-2.5 rounded-xl border border-white/10 bg-white/5 text-left transition">
-            <span class="w-3.5 h-3.5 rounded-full bg-slate-200 border border-slate-500 shrink-0"></span>
-            <span class="text-xs font-medium text-slate-200">OLED Pure Minimal</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 2. Format Toggle -->
-      <div>
-        <label class="block text-xs font-medium uppercase tracking-wider text-slate-400 mb-2">Countdown Format</label>
-        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-white/5 border border-white/10">
-          <button id="fmt-dhms" class="py-2 px-2 rounded-lg text-xs font-medium transition">DAYS : HRS : MIN : SEC</button>
-          <button id="fmt-mdhms" class="py-2 px-2 rounded-lg text-xs font-medium transition">MOS : DAYS : HRS : MIN : SEC</button>
-        </div>
-      </div>
-
-      <!-- 3. Vertical Position & Scale Sliders -->
-      <div class="grid grid-cols-1 gap-4 p-3.5 rounded-xl bg-white/5 border border-white/10">
-        <div>
-          <div class="flex justify-between text-xs mb-1.5">
-            <span class="text-slate-300">Vertical Position</span>
-            <span id="pos-val-label" class="text-slate-400 font-mono">0%</span>
-          </div>
-          <input type="range" id="input-pos-y" min="-35" max="35" step="1" value="0" />
-        </div>
-
-        <div>
-          <div class="flex justify-between text-xs mb-1.5">
-            <span class="text-slate-300">Clock Scale</span>
-            <span id="scale-val-label" class="text-slate-400 font-mono">100%</span>
-          </div>
-          <input type="range" id="input-scale" min="60" max="130" step="2" value="100" />
-        </div>
-      </div>
-
-      <!-- 4. Custom Title, Subtitle & Date -->
-      <div class="space-y-3">
-        <div>
-          <label for="input-title" class="block text-xs font-medium uppercase tracking-wider text-slate-400 mb-1">Title (use ":" for kicker)</label>
-          <input id="input-title" type="text" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-white/30" placeholder="AVENGERS: SECRET WARS" />
-        </div>
-        <div>
-          <label for="input-subtitle" class="block text-xs font-medium uppercase tracking-wider text-slate-400 mb-1">Subtitle</label>
-          <input id="input-subtitle" type="text" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-white/30" placeholder="DECEMBER 17, 2027" />
-        </div>
-        <div>
-          <label for="input-date" class="block text-xs font-medium uppercase tracking-wider text-slate-400 mb-1">Target Date & Time</label>
-          <input id="input-date" type="datetime-local" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-white/30 [color-scheme:dark]" />
-        </div>
-      </div>
-
-      <!-- 5. Ambient Particles Toggle -->
-      <div class="flex items-center justify-between p-3.5 rounded-xl bg-white/5 border border-white/10">
-        <div>
-          <div class="text-xs font-medium text-slate-200">Ambient Rift Particles</div>
-          <div class="text-[11px] text-slate-400">Turn off for maximum OLED battery life</div>
-        </div>
-        <label class="relative inline-flex items-center cursor-pointer">
-          <input type="checkbox" id="input-particles" class="sr-only peer" checked />
-          <div class="w-10 h-5 bg-white/15 rounded-full peer peer-checked:bg-emerald-500/80 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
-        </label>
-      </div>
-
-      <!-- 6. Reset to Default -->
-      <button id="reset-btn" class="w-full py-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-300 transition">
-        Reset to Default
-      </button>
-    </div>
-  </aside>
+  </div>
 
   <script>
-    /**
-     * =========================================================
-     * AVENGERS: SECRET WARS — CINEMATIC COUNTDOWN CONTROLLER
-     * =========================================================
-     */
-    (function () {
-      const STORAGE_KEY = 'secret_wars_clock_settings_v1';
+    const target = new Date("2027-12-17T00:00:00").getTime();
+    const els = {
+      d: document.getElementById("d"),
+      h: document.getElementById("h"),
+      m: document.getElementById("m"),
+      s: document.getElementById("s")
+    };
 
-      const DEFAULTS = {
-        theme: 'doomsday',
-        format: 'dhms', // 'dhms' or 'mdhms'
-        posY: 0,        // -35 to +35 (%)
-        scale: 100,     // 60 to 130 (%)
-        title: 'AVENGERS: SECRET WARS',
-        subtitle: 'DECEMBER 17, 2027',
-        targetDate: '2027-12-17T00:00',
-        particles: true
-      };
-
-      const THEME_PARTICLE_COLORS = {
-        doomsday: ['16, 185, 129', '110, 231, 183', '209, 250, 229'],
-        battleworld: ['245, 158, 11', '253, 230, 138', '251, 191, 36'],
-        incursion: ['239, 68, 68', '252, 165, 165', '220, 38, 38'],
-        oled: ['226, 232, 240', '255, 255, 255', '148, 163, 184']
-      };
-
-      let state = loadSettings();
-      let isDrawerOpen = false;
-      let uiHideTimeout = null;
-      let lastSecond = -1;
-
-      // DOM References
-      const els = {
-        body: document.body,
-        canvas: document.getElementById('particle-canvas'),
-        ambientGlow: document.getElementById('ambient-glow'),
-        clockWrapper: document.getElementById('clock-wrapper'),
-        titleKicker: document.getElementById('title-kicker'),
-        titleMain: document.getElementById('title-main'),
-        subtitleText: document.getElementById('subtitle-text'),
-        countdownGrid: document.getElementById('countdown-grid'),
-        begunState: document.getElementById('begun-state'),
-        blockMonths: document.getElementById('block-months'),
-        sepMonths: document.getElementById('sep-months'),
-        valMonths: document.getElementById('val-months'),
-        valDays: document.getElementById('val-days'),
-        valHours: document.getElementById('val-hours'),
-        valMinutes: document.getElementById('val-minutes'),
-        valSeconds: document.getElementById('val-seconds'),
-        colons: document.querySelectorAll('.colon-sep'),
-        settingsBtn: document.getElementById('settings-btn'),
-        drawerBackdrop: document.getElementById('drawer-backdrop'),
-        settingsDrawer: document.getElementById('settings-drawer'),
-        closeDrawerBtn: document.getElementById('close-drawer-btn'),
-        themeBtns: document.querySelectorAll('[data-theme-choice]'),
-        fmtDhms: document.getElementById('fmt-dhms'),
-        fmtMdhms: document.getElementById('fmt-mdhms'),
-        inputPosY: document.getElementById('input-pos-y'),
-        posValLabel: document.getElementById('pos-val-label'),
-        inputScale: document.getElementById('input-scale'),
-        scaleValLabel: document.getElementById('scale-val-label'),
-        inputTitle: document.getElementById('input-title'),
-        inputSubtitle: document.getElementById('input-subtitle'),
-        inputDate: document.getElementById('input-date'),
-        inputParticles: document.getElementById('input-particles'),
-        resetBtn: document.getElementById('reset-btn')
-      };
-
-      /* ---------------------------------------------------------
-         SETTINGS PERSISTENCE
-         --------------------------------------------------------- */
-      function loadSettings() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return { ...DEFAULTS };
-          return { ...DEFAULTS, ...JSON.parse(raw) };
-        } catch (err) {
-          return { ...DEFAULTS };
-        }
+    function setVal(el, val) {
+      if (el.textContent !== val) {
+        el.textContent = val;
+        el.classList.remove("tick");
+        void el.offsetWidth; // trigger reflow for animation
+        el.classList.add("tick");
       }
+    }
 
-      function saveSettings() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {
-          // Ignore storage quota / private mode errors
-        }
-      }
+    function update() {
+      const diff = Math.max(0, target - Date.now());
+      const d = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(3, "0");
+      const h = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+      const m = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
+      const s = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
 
-      /* ---------------------------------------------------------
-         APPLY STATE TO UI
-         --------------------------------------------------------- */
-      function applyStateToUI() {
-        // 1. Theme
-        els.body.setAttribute('data-theme', state.theme);
-        els.themeBtns.forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.themeChoice === state.theme);
-        });
+      setVal(els.d, d);
+      setVal(els.h, h);
+      setVal(els.m, m);
+      setVal(els.s, s);
+    }
 
-        // 2. Format
-        const isMonthsMode = state.format === 'mdhms';
-        els.blockMonths.style.display = isMonthsMode ? 'flex' : 'none';
-        els.sepMonths.style.display = isMonthsMode ? 'inline' : 'none';
-        els.countdownGrid.classList.toggle('five-cols', isMonthsMode);
-
-        els.fmtDhms.className = `py-2 px-2 rounded-lg text-xs font-medium transition ${
-          !isMonthsMode ? 'bg-white/15 text-white shadow' : 'text-slate-400 hover:text-white'
-        }`;
-        els.fmtMdhms.className = `py-2 px-2 rounded-lg text-xs font-medium transition ${
-          isMonthsMode ? 'bg-white/15 text-white shadow' : 'text-slate-400 hover:text-white'
-        }`;
-
-        // 3. Position & Scale
-        els.clockWrapper.style.transform = `translateY(${state.posY}vh) scale(${state.scale / 100})`;
-        els.ambientGlow.style.transform = `translate(-50%, calc(-50% + ${state.posY}vh))`;
-        els.inputPosY.value = state.posY;
-        els.posValLabel.textContent = `${state.posY > 0 ? '+' : ''}${state.posY}%`;
-        els.inputScale.value = state.scale;
-        els.scaleValLabel.textContent = `${state.scale}%`;
-
-        // 4. Title & Subtitle (Splits on ":" for cinematic kicker + main title)
-        const rawTitle = (state.title || '').trim();
-        if (rawTitle.includes(':')) {
-          const [kicker, ...rest] = rawTitle.split(':');
-          els.titleKicker.textContent = kicker.trim();
-          els.titleKicker.style.display = kicker.trim() ? 'block' : 'none';
-          els.titleMain.textContent = rest.join(':').trim() || rawTitle;
-        } else {
-          els.titleKicker.style.display = 'none';
-          els.titleMain.textContent = rawTitle || 'SECRET WARS';
-        }
-        els.subtitleText.textContent = state.subtitle || '';
-        els.subtitleText.style.display = state.subtitle ? 'block' : 'none';
-
-        els.inputTitle.value = state.title;
-        els.inputSubtitle.value = state.subtitle;
-        els.inputDate.value = state.targetDate;
-
-        // 5. Particles
-        els.inputParticles.checked = state.particles;
-        els.canvas.style.opacity = state.particles ? '1' : '0';
-        if (state.particles) {
-          startParticles();
-        } else {
-          stopParticles();
-        }
-
-        // Force immediate countdown refresh
-        updateCountdown();
-      }
-
-      /* ---------------------------------------------------------
-         COUNTDOWN CALCULATION ENGINE
-         --------------------------------------------------------- */
-      function pad(num, size = 2) {
-        return String(Math.max(0, num)).padStart(size, '0');
-      }
-
-      function getTargetDate() {
-        const parsed = new Date(state.targetDate);
-        if (isNaN(parsed.getTime())) {
-          return new Date(DEFAULTS.targetDate);
-        }
-        return parsed;
-      }
-
-      function updateCountdown() {
-        const now = new Date();
-        const target = getTargetDate();
-        const diffMs = target.getTime() - now.getTime();
-
-        if (diffMs <= 0) {
-          els.countdownGrid.style.display = 'none';
-          els.begunState.style.display = 'flex';
-          return;
-        }
-
-        els.countdownGrid.style.display = 'flex';
-        els.begunState.style.display = 'none';
-
-        let months = 0;
-        let days = 0;
-        let hours = 0;
-        let minutes = 0;
-        let seconds = 0;
-
-        if (state.format === 'mdhms') {
-          // Calendar-accurate months + remaining days/hrs/min/sec
-          let temp = new Date(now.getTime());
-          months = (target.getFullYear() - temp.getFullYear()) * 12 + (target.getMonth() - temp.getMonth());
-          temp.setMonth(temp.getMonth() + months);
-
-          if (temp > target) {
-            months--;
-            temp = new Date(now.getTime());
-            temp.setMonth(temp.getMonth() + months);
-          }
-
-          let rem = Math.max(0, target.getTime() - temp.getTime());
-          days = Math.floor(rem / 86400000);
-          rem %= 86400000;
-          hours = Math.floor(rem / 3600000);
-          rem %= 3600000;
-          minutes = Math.floor(rem / 60000);
-          rem %= 60000;
-          seconds = Math.floor(rem / 1000);
-
-          els.valMonths.textContent = pad(months, 2);
-          els.valDays.textContent = pad(days, 2);
-        } else {
-          // Total Days : Hrs : Min : Sec
-          let rem = diffMs;
-          days = Math.floor(rem / 86400000);
-          rem %= 86400000;
-          hours = Math.floor(rem / 3600000);
-          rem %= 3600000;
-          minutes = Math.floor(rem / 60000);
-          rem %= 60000;
-          seconds = Math.floor(rem / 1000);
-
-          els.valDays.textContent = days >= 100 ? String(days) : pad(days, 2);
-        }
-
-        els.valHours.textContent = pad(hours, 2);
-        els.valMinutes.textContent = pad(minutes, 2);
-        els.valSeconds.textContent = pad(seconds, 2);
-
-        // Gentle 1-second pulse on colons
-        if (seconds !== lastSecond) {
-          lastSecond = seconds;
-          els.colons.forEach(c => c.classList.remove('pulse-dim'));
-          setTimeout(() => {
-            els.colons.forEach(c => c.classList.add('pulse-dim'));
-          }, 450);
-        }
-      }
-
-      /* ---------------------------------------------------------
-         AUTO-HIDING UI (4-SECOND IDLE TIMER)
-         --------------------------------------------------------- */
-      function revealUI() {
-        els.settingsBtn.classList.remove('ui-hidden');
-        clearTimeout(uiHideTimeout);
-        if (!isDrawerOpen) {
-          uiHideTimeout = setTimeout(() => {
-            els.settingsBtn.classList.add('ui-hidden');
-          }, 4000);
-        }
-      }
-
-      function openDrawer() {
-        isDrawerOpen = true;
-        clearTimeout(uiHideTimeout);
-        els.drawerBackdrop.classList.add('open');
-        els.settingsDrawer.classList.add('open');
-      }
-
-      function closeDrawer() {
-        isDrawerOpen = false;
-        els.drawerBackdrop.classList.remove('open');
-        els.settingsDrawer.classList.remove('open');
-        revealUI();
-      }
-
-      /* ---------------------------------------------------------
-         MULTIVERSE RIFT / EMBER PARTICLE CANVAS
-         --------------------------------------------------------- */
-      const ctx = els.canvas.getContext('2d');
-      let particles = [];
-      let animFrameId = null;
-      let width = 0;
-      let height = 0;
-
-      function resizeCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth;
-        height = window.innerHeight;
-        els.canvas.width = width * dpr;
-        els.canvas.height = height * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        initParticles();
-      }
-
-      function initParticles() {
-        // Keep particle count lightweight for mobile battery
-        const count = Math.min(55, Math.max(24, Math.floor((width * height) / 18000)));
-        particles = Array.from({ length: count }, () => createParticle(true));
-      }
-
-      function createParticle(randomY = false) {
-        return {
-          x: Math.random() * width,
-          y: randomY ? Math.random() * height : height + 10,
-          r: Math.random() * 1.9 + 0.5,
-          vx: (Math.random() - 0.5) * 0.25,
-          vy: -(Math.random() * 0.42 + 0.12),
-          alpha: Math.random() * 0.55 + 0.12,
-          phase: Math.random() * Math.PI * 2,
-          colorIdx: Math.floor(Math.random() * 3)
-        };
-      }
-
-      function renderParticles() {
-        ctx.clearRect(0, 0, width, height);
-        const palette = THEME_PARTICLE_COLORS[state.theme] || THEME_PARTICLE_COLORS.doomsday;
-
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          p.phase += 0.015;
-          p.x += p.vx + Math.sin(p.phase) * 0.14;
-          p.y += p.vy;
-
-          if (p.y < -12 || p.x < -12 || p.x > width + 12) {
-            particles[i] = createParticle(false);
-            continue;
-          }
-
-          const twinkle = p.alpha * (0.65 + 0.35 * Math.sin(p.phase * 1.6));
-          const rgb = palette[p.colorIdx];
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${rgb}, ${twinkle.toFixed(3)})`;
-          ctx.shadowBlur = p.r * 5;
-          ctx.shadowColor = `rgba(${rgb}, 0.75)`;
-          ctx.fill();
-        }
-
-        animFrameId = requestAnimationFrame(renderParticles);
-      }
-
-      function startParticles() {
-        if (!animFrameId && state.particles) {
-          renderParticles();
-        }
-      }
-
-      function stopParticles() {
-        if (animFrameId) {
-          cancelAnimationFrame(animFrameId);
-          animFrameId = null;
-        }
-        ctx.clearRect(0, 0, width, height);
-      }
-
-      /* ---------------------------------------------------------
-         EVENT LISTENERS
-         --------------------------------------------------------- */
-      function bindEvents() {
-        // Tap / click / move anywhere reveals settings gear
-        ['pointerdown', 'mousemove', 'touchstart'].forEach(evt => {
-          window.addEventListener(evt, revealUI, { passive: true });
-        });
-
-        els.settingsBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          openDrawer();
-        });
-
-        els.closeDrawerBtn.addEventListener('click', closeDrawer);
-        els.drawerBackdrop.addEventListener('click', closeDrawer);
-
-        // Theme selection
-        els.themeBtns.forEach(btn => {
-          btn.addEventListener('click', () => {
-            const chosen = btn.dataset.themeChoice;
-            state.theme = chosen;
-            // OLED Pure Minimal automatically turns off particles for max battery
-            if (chosen === 'oled') {
-              state.particles = false;
-            }
-            saveSettings();
-            applyStateToUI();
-          });
-        });
-
-        // Format toggle
-        els.fmtDhms.addEventListener('click', () => {
-          state.format = 'dhms';
-          saveSettings();
-          applyStateToUI();
-        });
-
-        els.fmtMdhms.addEventListener('click', () => {
-          state.format = 'mdhms';
-          saveSettings();
-          applyStateToUI();
-        });
-
-        // Sliders
-        els.inputPosY.addEventListener('input', (e) => {
-          state.posY = Number(e.target.value);
-          saveSettings();
-          applyStateToUI();
-        });
-
-        els.inputScale.addEventListener('input', (e) => {
-          state.scale = Number(e.target.value);
-          saveSettings();
-          applyStateToUI();
-        });
-
-        // Text & Date inputs
-        els.inputTitle.addEventListener('input', (e) => {
-          state.title = e.target.value;
-          saveSettings();
-          applyStateToUI();
-        });
-
-        els.inputSubtitle.addEventListener('input', (e) => {
-          state.subtitle = e.target.value;
-          saveSettings();
-          applyStateToUI();
-        });
-
-        els.inputDate.addEventListener('change', (e) => {
-          if (e.target.value) {
-            state.targetDate = e.target.value;
-            saveSettings();
-            applyStateToUI();
-          }
-        });
-
-        // Particles toggle
-        els.inputParticles.addEventListener('change', (e) => {
-          state.particles = e.target.checked;
-          saveSettings();
-          applyStateToUI();
-        });
-
-        // Reset to Default
-        els.resetBtn.addEventListener('click', () => {
-          state = { ...DEFAULTS };
-          saveSettings();
-          applyStateToUI();
-        });
-
-        // Resize & Visibility (pause particles when screen is off / tab hidden)
-        window.addEventListener('resize', resizeCanvas);
-        document.addEventListener('visibilitychange', () => {
-          if (document.hidden) {
-            stopParticles();
-          } else {
-            updateCountdown();
-            if (state.particles) startParticles();
-          }
-        });
-      }
-
-      /* ---------------------------------------------------------
-         INITIALIZATION
-         --------------------------------------------------------- */
-      window.addEventListener('load', () => {
-        resizeCanvas();
-        bindEvents();
-        applyStateToUI();
-        revealUI();
-
-        // Crisp 250ms tick ensures exact second transitions without drift
-        setInterval(updateCountdown, 250);
-      });
-    })();
+    update();
+    setInterval(update, 1000);
   </script>
 </body>
 </html>
